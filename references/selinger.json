@@ -1,0 +1,45 @@
+{
+  "title": "Quantum circuits of T-depth one",
+  "authors": "Peter Selinger",
+  "edition": "arXiv:1210.0974v2 (3 April 2013). Page numbers refer to this preprint.",
+  "source": "https://arxiv.org/pdf/1210.0974v2",
+  "doi": "10.1103/PhysRevA.87.042302",
+  "access": "full",
+  "claims": [
+    {
+      "id": "toffoli",
+      "statement": "Conjugate CCZ on its target by Hadamards. Compute four additional parities, apply all seven phases together, and uncompute.",
+      "locator": "Section 2, equations (4)–(6), PDF pp. 1–2. Figure 1 is on p. 2.",
+      "model": "Three data qubits, Clifford+T, four additional qubits prepared and restored to zero.",
+      "equality": "Exact Toffoli on the input subspace with clean ancillas.",
+      "resources": "The circuit uses seven T or T† gates in one T layer.",
+      "limits": "Construction cost. No lower bound on the number of ancillas follows."
+    },
+    {
+      "id": "parallel",
+      "statement": "Almost classical gates allow phase information to be computed into ancillas for a single T stage.",
+      "locator": "Theorem 4.1, PDF p. 3.",
+      "model": "C+T where C contains CNOT and each gate of C is a computational-basis permutation times a diagonal operator.",
+      "equality": "Implement the given circuit with clean workspace.",
+      "resources": "T-depth at most one relative to C, with enough ancillas.",
+      "limits": "The hypothesis on C excludes Hadamard."
+    },
+    {
+      "id": "obstruction",
+      "statement": "THT cannot be implemented in a single T stage.",
+      "locator": "Theorem 5.1, PDF p. 4.",
+      "model": "A single-qubit Clifford+T operator, allowing any number of zero-initialised ancillas.",
+      "equality": "The single-qubit operation must be realised on all inputs.",
+      "resources": "A T-depth-one implementation is impossible even without requiring the ancillas to be restored.",
+      "limits": "The result provides a counterexample to universal parallelisation."
+    }
+  ],
+  "sections": {
+    "families": {"decision":"include","claims":["toffoli","parallel"],"reason":"Use the Clifford+T family for the construction and mark the restricted base for the general theorem."},
+    "rules": {"decision":"include","claims":["toffoli"],"reason":"Treat the CCZ phase decomposition and the target basis change as selected identities."},
+    "completeness": {"decision":"exclude","claims":["obstruction"],"reason":"The depth obstruction concerns implementation cost and gives no presentation theorem."},
+    "synthesis": {"decision":"include","claims":["toffoli","obstruction"],"reason":"Record a constructive upper bound and distinguish the separate impossibility theorem."},
+    "normalForms": {"decision":"support","claims":["parallel"],"reason":"Link as context for parity layers. The construction leaves choices and does not prove a unique representative."},
+    "openProblems": {"decision":"hold","claims":[],"reason":"Section 6 on PDF p. 5 asks about minimising T-depth and T-count. Compare later results under matching ancilla assumptions before assigning a current status."}
+  }
+}

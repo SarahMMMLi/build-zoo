@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Zoo"
+  short_description: "Curate and audit a quantum circuit literature catalogue"
+  default_prompt: "Use $build-zoo to check a paper against all six Quantum Circuit Zoo sections and draft a source-backed contribution for review."

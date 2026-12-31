@@ -1,0 +1,10 @@
+{
+  "source": "Illustrative two-record import, selected from public metadata",
+  "query": "Two known papers for an offline comparison",
+  "total": 2,
+  "retrievalConfirmed": true,
+  "items": [
+    {"n": 1, "id": "arXiv:1210.0974v2", "doi": "10.1103/PhysRevA.87.042302", "title": "Quantum circuits of T-depth one"},
+    {"n": 2, "id": "quant-ph/9503016", "title": "Elementary gates for quantum computation"}
+  ]
+}
